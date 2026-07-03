@@ -21,8 +21,6 @@ schema:
 # states: 方案选单显示的名称。可以注释掉，仍可以通过快捷键切换。
 # abbrev: 默认的缩写取 states 的第一个字符，abbrev 可自定义一个字符
 switches:
-  - name: ascii_mode
-    states: [ 中, Ａ ]
   - name: ascii_punct  # 中英标点
     states: [ ¥, $ ]
   - name: emoji
@@ -39,7 +37,6 @@ switches:
 engine:
   processors:
     - lua_processor@*select_character  # 以词定字
-    - ascii_composer
     - recognizer
     - key_binder
     - speller
@@ -48,7 +45,6 @@ engine:
     - navigator
     - express_editor
   segmentors:
-    - ascii_segmentor
     - matcher
     - abc_segmentor
     - affix_segmentor@radical_lookup  # 部件拆字自定义 tag
